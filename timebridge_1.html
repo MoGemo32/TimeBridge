@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TimeBridge — اربط وقتك بمن يحتاجه</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root {
+    --red: #c0392b;
+    --red-dark: #922b21;
+    --red-light: #e74c3c;
+    --red-pale: #fdedec;
+    --dark: #1a1a1a;
+    --dark2: #242424;
+    --dark3: #2e2e2e;
+    --card-bg: #ffffff;
+    --text: #1c1c1e;
+    --text-muted: #6b6b6b;
+    --border: #e8e8e8;
+    --bg: #f6f4f2;
+    --success: #27ae60;
+    --tag-bg: #f0f0f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 2px solid var(--red);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: white;
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .logo-text span { color: var(--red-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all .2s;
+  }
+
+  .nav-links a:hover { color: white; background: #333; }
+
+  .btn-primary {
+    background: var(--red);
+    color: white !important;
+    border-radius: 8px !important;
+    padding: 8px 18px !important;
+    font-weight: 600 !important;
+    transition: background .2s !important;
+  }
+
+  .btn-primary:hover { background: var(--red-light) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 80px 2rem 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(192,57,43,0.18) 0%, transparent 70%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.4);
+    color: #e88;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    letter-spacing: .5px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .hero h1 .accent { color: var(--red-light); }
+
+  .hero p {
+    font-size: 17px;
+    color: #bbb;
+    max-width: 580px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-hero-main {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+  }
+
+  .btn-hero-main:hover { background: var(--red-light); transform: translateY(-1px); }
+
+  .btn-hero-outline {
+    background: transparent;
+    color: white;
+    border: 1.5px solid #555;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+
+  .btn-hero-outline:hover { border-color: #999; }
+
+  /* ─── STATS ─── */
+  .stats-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 24px 48px;
+    border-left: 1px solid var(--border);
+  }
+
+  .stat-item:last-child { border-left: none; }
+
+  .stat-number {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--red);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 2rem;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ─── FILTERS ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filter-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: white;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+  }
+
+  /* ─── REQUEST CARD ─── */
+  .request-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    transition: box-shadow .2s, transform .2s;
+    cursor: pointer;
+  }
+
+  .request-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .budget-badge {
+    background: var(--red-pale);
+    color: var(--red-dark);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .meta-item i { color: var(--red); font-size: 13px; }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: #555;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .poster-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .poster-name { font-size: 13px; font-weight: 600; }
+  .poster-time { font-size: 11px; color: var(--text-muted); }
+
+  .offer-btn {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: background .2s;
+  }
+
+  .offer-btn:hover { background: var(--red); }
+
+  .offers-count {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+  .sidebar-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 22px;
+  }
+
+  .sidebar-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-title i { color: var(--red); }
+
+  /* ─── POST FORM ─── */
+  .post-form-card {
+    background: linear-gradient(135deg, var(--dark) 0%, #2c1a19 100%);
+    border-radius: 14px;
+    padding: 24px;
+    color: white;
+  }
+
+  .post-form-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .post-form-card p {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .form-group { margin-bottom: 12px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ccc;
+    margin-bottom: 5px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    transition: border-color .2s;
+    resize: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #777; }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--red-light);
+  }
+
+  .form-group select option { background: var(--dark); }
+
+  .budget-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background .2s;
+  }
+
+  .submit-btn:hover { background: var(--red-light); }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section {
+    background: var(--dark);
+    color: white;
+    padding: 80px 2rem;
+    text-align: center;
+  }
+
+  .how-section h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .how-section h2 span { color: var(--red-light); }
+
+  .how-section > p {
+    color: #aaa;
+    font-size: 15px;
+    margin-bottom: 56px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .step-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 32px 20px;
+    position: relative;
+  }
+
+  .step-num {
+    width: 44px;
+    height: 44px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0 auto 20px;
+  }
+
+  .step-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .step-card p { font-size: 13px; color: #aaa; line-height: 1.7; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    direction: rtl;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .modal h2 { font-size: 20px; font-weight: 800; }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 0;
+    line-height: 1;
+  }
+
+  .modal-budget {
+    background: var(--red-pale);
+    color: var(--red-dark);
+    font-size: 18px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 18px;
+  }
+
+  .modal-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  .modal-tags { margin-bottom: 24px; }
+
+  .offer-form { border-top: 1px solid var(--border); padding-top: 22px; }
+
+  .offer-form h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--dark); }
+
+  .offer-form textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    resize: none;
+    margin-bottom: 10px;
+  }
+
+  .offer-form textarea:focus { outline: none; border-color: var(--red); }
+
+  .offer-form input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .offer-form input:focus { outline: none; border-color: var(--red); }
+
+  .send-offer-btn {
+    width: 100%;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+  }
+
+  .send-offer-btn:hover { background: var(--red-light); }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    z-index: 9999;
+    transition: transform .4s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    color: #888;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+  }
+
+  footer span { color: var(--red-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .main-container { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .stat-item { padding: 18px 28px; }
+    nav { padding: 0 1rem; }
+    .nav-links a:not(.btn-primary) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">TB</div>
+    <span class="logo-text">Time<span>Bridge</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#requests">الطلبات</a>
+    <a href="#how">كيف يعمل</a>
+    <a href="#" class="btn-primary" onclick="document.querySelector('.post-form-card').scrollIntoView({behavior:'smooth'}); return false;">انشر طلبك</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">🚀 منصة TimeBridge — من جامعة الأقصر</div>
+  <h1>عندك <span class="accent">مشكلة</span>؟<br/>انشرها واتلقى حلها</h1>
+  <p>مش لازم تدور ساعات على حد يساعدك. انشر طلبك، وأصحاب المهارات يجولك عرضهم — وانت بتستنى في مكانك.</p>
+  <div class="hero-actions">
+    <button class="btn-hero-main" onclick="document.querySelector('.post-form-card').scrollIntoView({behavior:'smooth'})">
+      <i class="fas fa-plus-circle" style="margin-left:8px"></i> انشر طلبك دلوقتي
+    </button>
+    <button class="btn-hero-outline" onclick="document.getElementById('requests').scrollIntoView({behavior:'smooth'})">
+      استعرض الطلبات الموجودة
+    </button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number" id="stat-requests">248</span>
+    <div class="stat-label">طلب نشط</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" id="stat-solved">1,340</span>
+    <div class="stat-label">مشكلة اتحلت</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" id="stat-users">3,200+</span>
+    <div class="stat-label">مستخدم</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" id="stat-avg">4.8 ⭐</span>
+    <div class="stat-label">متوسط التقييم</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-container">
+
+  <!-- REQUESTS FEED -->
+  <div>
+    <div class="section-header" id="requests">
+      <div class="section-title">الطلبات المنشورة</div>
+      <span style="font-size:13px; color:var(--text-muted)">248 طلب نشط</span>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards(this,'all')">الكل</button>
+      <button class="filter-btn" onclick="filterCards(this,'tech')">تقنية 💻</button>
+      <button class="filter-btn" onclick="filterCards(this,'design')">تصميم 🎨</button>
+      <button class="filter-btn" onclick="filterCards(this,'education')">تعليم 📚</button>
+      <button class="filter-btn" onclick="filterCards(this,'business')">أعمال 💼</button>
+      <button class="filter-btn" onclick="filterCards(this,'other')">أخرى ✨</button>
+    </div>
+
+    <!-- CARDS -->
+    <div id="cards-container"></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- POST FORM -->
+    <div class="post-form-card">
+      <h3><i class="fas fa-paper-plane" style="margin-left:8px; color:var(--red-light)"></i>انشر طلبك</h3>
+      <p>عندك مشكلة أو محتاج مساعدة في حاجة؟ انشرها وانتظر عروض من المتخصصين.</p>
+
+      <div class="form-group">
+        <label>عنوان الطلب</label>
+        <input type="text" id="f-title" placeholder="مثال: محتاج شخص يصمم لي شعار لمشروعي"/>
+      </div>
+      <div class="form-group">
+        <label>وصف المشكلة أو الطلب</label>
+        <textarea id="f-desc" rows="4" placeholder="اشرح المشكلة بالتفصيل عشان تجيلك عروض مناسبة..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>التصنيف</label>
+        <select id="f-cat">
+          <option value="tech">تقنية 💻</option>
+          <option value="design">تصميم 🎨</option>
+          <option value="education">تعليم 📚</option>
+          <option value="business">أعمال 💼</option>
+          <option value="other">أخرى ✨</option>
+        </select>
+      </div>
+      <div class="budget-row">
+        <div class="form-group">
+          <label>الميزانية (جنيه)</label>
+          <input type="number" id="f-budget" placeholder="200"/>
+        </div>
+        <div class="form-group">
+          <label>المدة المطلوبة</label>
+          <input type="text" id="f-duration" placeholder="3 أيام"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="f-name" placeholder="اسمك هنا"/>
+      </div>
+      <button class="submit-btn" onclick="submitRequest()">
+        <i class="fas fa-paper-plane" style="margin-left:8px"></i> انشر الطلب
+      </button>
+    </div>
+
+    <!-- TIPS -->
+    <div class="sidebar-card">
+      <div class="sidebar-title"><i class="fas fa-lightbulb"></i> نصايح للحصول على أفضل عروض</div>
+      <ul style="font-size:13px; color:var(--text-muted); line-height:2.2; padding-right:16px;">
+        <li>اشرح المشكلة بوضوح وتفصيل</li>
+        <li>حدد ميزانيتك بدقة</li>
+        <li>ذكر المدة الزمنية المطلوبة</li>
+        <li>اختر التصنيف الصح</li>
+        <li>رد على العروض بسرعة</li>
+      </ul>
+    </div>
+
+    <!-- TOP HELPERS -->
+    <div class="sidebar-card">
+      <div class="sidebar-title"><i class="fas fa-trophy"></i> أكثر المساهمين نشاطاً</div>
+      <div id="top-helpers"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <h2>كيف يعمل <span>TimeBridge</span>؟</h2>
+  <p>بسيط ومباشر — ٤ خطوات وبسّ</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <span class="step-icon">📝</span>
+      <h3>انشر مشكلتك</h3>
+      <p>اكتب الطلب أو المشكلة اللي عندك بالتفصيل وحدد ميزانيتك</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <span class="step-icon">👀</span>
+      <h3>المتخصصون يشوفوا طلبك</h3>
+      <p>أصحاب المهارات بيتصفحوا الطلبات ويشوفوا اللي يناسب مهاراتهم</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <span class="step-icon">💬</span>
+      <h3>تتلقى العروض</h3>
+      <p>كل واحد يقدر يعرض نفسه بسعره وطريقته ووقت التسليم</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <span class="step-icon">✅</span>
+      <h3>اختار وادفع بأمان</h3>
+      <p>اختار العرض الأنسب ليك وادفع عبر المنصة بشكل آمن</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong style="color:white">TimeBridge</strong> — مشروع تخرج، كلية الحاسبات والمعلومات، <span>جامعة الأقصر</span> · مايو 2026
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">عنوان الطلب</h2>
+      <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-budget" id="modal-budget">200 جنيه</div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="modal-tags" id="modal-tags"></div>
+    <div id="modal-meta" style="font-size:13px; color:var(--text-muted); margin-bottom:20px;"></div>
+    <div class="offer-form">
+      <h3><i class="fas fa-hand-paper" style="margin-left:6px; color:var(--red)"></i>قدم عرضك لحل هذا الطلب</h3>
+      <textarea rows="3" placeholder="اشرح كيف ستحل المشكلة، وما هو أسلوبك..." id="offer-msg"></textarea>
+      <input type="text" id="offer-price" placeholder="سعرك (مثال: 150 جنيه أو قابل للتفاوض)"/>
+      <button class="send-offer-btn" onclick="sendOffer()">
+        <i class="fas fa-paper-plane" style="margin-left:8px"></i> أرسل عرضك
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">تم بنجاح!</span>
+</div>
+
+<script>
+const COLORS = ['#c0392b','#2c3e50','#16a085','#8e44ad','#d35400','#27ae60','#2980b9'];
+const SAMPLE_REQUESTS = [
+  {
+    id:1, cat:'tech',
+    title:'محتاج حد يصلحلي Bug في كود Python بتاع مشروع الـ Data Science',
+    desc:'عندي مشروع تحليل بيانات مبني على Python وفيه خطأ في الـ Data Processing بيخلي النتائج غلط. الكود موجود على GitHub.',
+    budget:'150', duration:'يوم واحد',
+    tags:['Python','Data Science','Bug Fix'],
+    poster:'أحمد محمد', time:'منذ 20 دقيقة', offers:3, avatar:'أح'
+  },
+  {
+    id:2, cat:'design',
+    title:'محتاج تصميم لوجو احترافي لمشروع صغير لبيع المشغولات اليدوية',
+    desc:'عندي مشروع بيع مشغولات يدوية بدأته من البيت، محتاج لوجو بسيط وجميل يعبر عن الإبداع والأصالة. الألوان المفضلة: ذهبي وأبيض.',
+    budget:'300', duration:'3 أيام',
+    tags:['Logo','تصميم','Illustrator'],
+    poster:'منة علي', time:'منذ ساعة', offers:5, avatar:'من'
+  },
+  {
+    id:3, cat:'education',
+    title:'محتاج حد يشرحلي Algorithms & Data Structures قبل الامتحان',
+    desc:'عندي امتحان بعد أسبوعين في Algorithms، محتاج حصص مراجعة خاصة في الـ Sorting, Trees, و Graphs. أفضل يكون أون لاين.',
+    budget:'200', duration:'أسبوع',
+    tags:['Algorithms','تعليم','CS'],
+    poster:'كريم حسن', time:'منذ 3 ساعات', offers:2, avatar:'كر'
+  },
+  {
+    id:4, cat:'business',
+    title:'محتاج خطة تسويقية لمشروع فود ترك صغير في الأقصر',
+    desc:'بدأت مشروع عربية أكل صغيرة في الأقصر، محتاج حد يساعدني في التسويق على السوشيال ميديا وجذب عملاء جدد.',
+    budget:'500', duration:'أسبوعين',
+    tags:['Marketing','Social Media','خطة عمل'],
+    poster:'سارة عمر', time:'منذ 5 ساعات', offers:7, avatar:'سا'
+  },
+  {
+    id:5, cat:'tech',
+    title:'محتاج حد يبني لي موقع بسيط لعرض شغلي كـ Photographer',
+    desc:'أنا مصور فوتوغرافي محتاج Portfolio Website بسيط أعرض فيه شغلي. يكون responsive وسريع. مش محتاج حاجة معقدة.',
+    budget:'400', duration:'5 أيام',
+    tags:['Web Dev','HTML/CSS','Portfolio'],
+    poster:'يوسف طارق', time:'منذ 7 ساعات', offers:4, avatar:'يو'
+  },
+  {
+    id:6, cat:'other',
+    title:'محتاج حد يترجملي ملف PDF من انجليزي لعربي (10 صفحات)',
+    desc:'عندي ملف PDF تقني في مجال AI و Machine Learning تقريباً 10 صفحات، محتاج ترجمة دقيقة للعربي مع الحفاظ على المصطلحات التقنية.',
+    budget:'120', duration:'يومين',
+    tags:['ترجمة','PDF','AI'],
+    poster:'نور إبراهيم', time:'منذ يوم', offers:1, avatar:'نو'
+  }
+];
+
+const TOP_HELPERS = [
+  {name:'محمد العربي', solved:42, rating:4.9, avatar:'مح'},
+  {name:'علياء سعد', solved:38, rating:4.8, avatar:'عل'},
+  {name:'خالد رضا', solved:31, rating:4.7, avatar:'خا'},
+];
+
+let requests = [...SAMPLE_REQUESTS];
+let currentFilter = 'all';
+let currentRequest = null;
+
+function getColor(i){ return COLORS[i % COLORS.length]; }
+
+function renderTopHelpers(){
+  const c = document.getElementById('top-helpers');
+  c.innerHTML = TOP_HELPERS.map((h,i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">
+      <div class="avatar" style="background:${getColor(i)};width:36px;height:36px;font-size:13px;">${h.avatar}</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700">${h.name}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${h.solved} مشكلة حُلت</div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#f39c12">⭐ ${h.rating}</div>
+    </div>
+  `).join('');
+}
+
+function renderCards(){
+  const container = document.getElementById('cards-container');
+  const filtered = currentFilter === 'all' ? requests : requests.filter(r=>r.cat===currentFilter);
+  
+  if(!filtered.length){
+    container.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text-muted)">
+      <i class="fas fa-inbox" style="font-size:40px;margin-bottom:16px;display:block;opacity:.3"></i>
+      لا توجد طلبات في هذا التصنيف حالياً
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map((r,i)=>`
+    <div class="request-card" data-id="${r.id}" onclick="openModal(${r.id})">
+      <div class="card-top">
+        <div class="card-title">${r.title}</div>
+        <div class="budget-badge">${r.budget} جنيه</div>
+      </div>
+      <div class="card-desc">${r.desc.substring(0,140)}${r.desc.length>140?'...':''}</div>
+      <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-meta">
+        <div class="meta-item"><i class="fas fa-clock"></i>${r.time}</div>
+        <div class="meta-item"><i class="fas fa-calendar"></i>مدة التسليم: ${r.duration}</div>
+      </div>
+      <div class="card-footer">
+        <div class="poster-info">
+          <div class="avatar" style="background:${getColor(i)}">${r.avatar}</div>
+          <div>
+            <div class="poster-name">${r.poster}</div>
+            <div class="poster-time">${r.time}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="offers-count"><i class="fas fa-hand-paper" style="color:var(--red)"></i>${r.offers} عرض</div>
+          <button class="offer-btn" onclick="event.stopPropagation();openModal(${r.id})">قدم عرضك</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCards(btn, cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = cat;
+  renderCards();
+}
+
+function openModal(id){
+  const r = requests.find(x=>x.id===id);
+  if(!r) return;
+  currentRequest = r;
+  document.getElementById('modal-title').textContent = r.title;
+  document.getElementById('modal-budget').textContent = r.budget + ' جنيه';
+  document.getElementById('modal-desc').textContent = r.desc;
+  document.getElementById('modal-tags').innerHTML = r.tags.map(t=>`<span class="tag" style="margin-left:6px">${t}</span>`).join('');
+  document.getElementById('modal-meta').innerHTML = `
+    <i class="fas fa-user" style="margin-left:6px;color:var(--red)"></i>${r.poster} &nbsp;·&nbsp;
+    <i class="fas fa-clock" style="margin-left:6px;color:var(--red)"></i>${r.time} &nbsp;·&nbsp;
+    <i class="fas fa-calendar" style="margin-left:6px;color:var(--red)"></i>مدة التسليم: ${r.duration}
+  `;
+  document.getElementById('offer-msg').value = '';
+  document.getElementById('offer-price').value = '';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+function sendOffer(){
+  const msg = document.getElementById('offer-msg').value.trim();
+  const price = document.getElementById('offer-price').value.trim();
+  if(!msg || !price){ showToast('من فضلك اكمل بيانات العرض', false); return; }
+  if(currentRequest){
+    currentRequest.offers++;
+    renderCards();
+  }
+  closeModal();
+  showToast('✅ تم إرسال عرضك بنجاح! سيتواصل معك صاحب الطلب.');
+}
+
+function submitRequest(){
+  const title = document.getElementById('f-title').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const budget = document.getElementById('f-budget').value.trim();
+  const duration = document.getElementById('f-duration').value.trim();
+  const cat = document.getElementById('f-cat').value;
+  const name = document.getElementById('f-name').value.trim();
+
+  if(!title || !desc || !budget || !name){
+    showToast('من فضلك اكمل جميع الحقول المطلوبة', false);
+    return;
+  }
+
+  const newReq = {
+    id: Date.now(),
+    cat,
+    title,
+    desc,
+    budget,
+    duration: duration || 'مفتوح',
+    tags: [cat === 'tech' ? 'تقنية' : cat === 'design' ? 'تصميم' : cat === 'education' ? 'تعليم' : cat === 'business' ? 'أعمال' : 'أخرى'],
+    poster: name,
+    time: 'منذ لحظات',
+    offers: 0,
+    avatar: name.substring(0,2)
+  };
+
+  requests.unshift(newReq);
+  currentFilter = 'all';
+  document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active', i===0));
+  
+  document.getElementById('f-title').value = '';
+  document.getElementById('f-desc').value = '';
+  document.getElementById('f-budget').value = '';
+  document.getElementById('f-duration').value = '';
+  document.getElementById('f-name').value = '';
+
+  const statEl = document.getElementById('stat-requests');
+  statEl.textContent = parseInt(statEl.textContent) + 1;
+
+  renderCards();
+  document.getElementById('requests').scrollIntoView({behavior:'smooth'});
+  showToast('🎉 تم نشر طلبك بنجاح! ستبدأ تستقبل العروض قريباً.');
+}
+
+function showToast(msg, success=true){
+  const t = document.getElementById('toast');
+  const m = document.getElementById('toast-msg');
+  t.style.background = success ? 'var(--success)' : 'var(--red)';
+  m.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+renderCards();
+renderTopHelpers();
+</script>
+</body>
+</html>
