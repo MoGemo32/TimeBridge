@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>TimeBridge — اربط وقتك بمن يحتاجه</title>
+<title>TimeBridge — وقتك فاضي؟ احنا هنشتريه</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
@@ -22,6 +22,7 @@
     --bg: #f6f4f2;
     --success: #27ae60;
     --tag-bg: #f0f0f0;
+    --gold: #f39c12;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -33,7 +34,6 @@
     min-height: 100vh;
   }
 
-  /* ─── NAV ─── */
   nav {
     background: var(--dark);
     position: sticky;
@@ -68,19 +68,10 @@
     letter-spacing: -1px;
   }
 
-  .logo-text {
-    color: white;
-    font-size: 20px;
-    font-weight: 700;
-  }
-
+  .logo-text { color: white; font-size: 20px; font-weight: 700; }
   .logo-text span { color: var(--red-light); }
 
-  .nav-links {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
 
   .nav-links a {
     color: #ccc;
@@ -105,7 +96,7 @@
 
   .btn-primary:hover { background: var(--red-light) !important; }
 
-  /* ─── HERO ─── */
+  /* HERO */
   .hero {
     background: var(--dark);
     color: white;
@@ -192,13 +183,14 @@
 
   .btn-hero-outline:hover { border-color: #999; }
 
-  /* ─── STATS ─── */
+  /* STATS */
   .stats-bar {
     background: white;
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: center;
     gap: 0;
+    flex-wrap: wrap;
   }
 
   .stat-item {
@@ -223,7 +215,7 @@
     margin-top: 2px;
   }
 
-  /* ─── LAYOUT ─── */
+  /* LAYOUT */
   .main-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -234,7 +226,6 @@
     align-items: start;
   }
 
-  /* ─── FILTERS ─── */
   .section-header {
     display: flex;
     align-items: center;
@@ -242,10 +233,7 @@
     margin-bottom: 20px;
   }
 
-  .section-title {
-    font-size: 20px;
-    font-weight: 700;
-  }
+  .section-title { font-size: 20px; font-weight: 700; }
 
   .filters {
     display: flex;
@@ -273,7 +261,6 @@
     border-color: var(--red);
   }
 
-  /* ─── REQUEST CARD ─── */
   .request-card {
     background: white;
     border-radius: 14px;
@@ -364,11 +351,7 @@
     border-top: 1px solid var(--border);
   }
 
-  .poster-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .poster-info { display: flex; align-items: center; gap: 8px; }
 
   .avatar {
     width: 32px;
@@ -408,7 +391,7 @@
     color: var(--text-muted);
   }
 
-  /* ─── SIDEBAR ─── */
+  /* SIDEBAR */
   .sidebar { display: flex; flex-direction: column; gap: 20px; }
 
   .sidebar-card {
@@ -429,7 +412,7 @@
 
   .sidebar-title i { color: var(--red); }
 
-  /* ─── POST FORM ─── */
+  /* POST FORM */
   .post-form-card {
     background: linear-gradient(135deg, var(--dark) 0%, #2c1a19 100%);
     border-radius: 14px;
@@ -437,11 +420,7 @@
     color: white;
   }
 
-  .post-form-card h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
+  .post-form-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
 
   .post-form-card p {
     font-size: 13px;
@@ -506,7 +485,234 @@
 
   .submit-btn:hover { background: var(--red-light); }
 
-  /* ─── HOW IT WORKS ─── */
+  /* POINTS SYSTEM */
+  .points-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 80px 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .points-section::before {
+    content: '🪙';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.04;
+    top: -40px;
+    left: -40px;
+    pointer-events: none;
+  }
+
+  .points-section h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
+  .points-section h2 span { color: var(--gold); }
+
+  .points-section > .pts-desc {
+    color: #aaa;
+    font-size: 15px;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto 48px;
+  }
+
+  .point-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px 24px;
+    transition: transform .2s, border-color .2s;
+  }
+
+  .point-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(243,156,18,0.4);
+  }
+
+  .point-icon { font-size: 42px; margin-bottom: 16px; display: block; }
+
+  .point-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--gold);
+  }
+
+  .point-card p { font-size: 13px; color: #bbb; line-height: 1.7; }
+
+  .currency-toggle {
+    display: inline-flex;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 6px;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .currency-btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    color: #aaa;
+    background: transparent;
+  }
+
+  .currency-btn.active {
+    background: var(--gold);
+    color: #1a1a1a;
+  }
+
+  .exchange-rate {
+    background: rgba(243,156,18,0.1);
+    border: 1px solid rgba(243,156,18,0.3);
+    border-radius: 12px;
+    padding: 16px 28px;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  /* PARTNERS */
+  .partners-section {
+    background: var(--bg);
+    padding: 80px 2rem;
+    text-align: center;
+  }
+
+  .partners-section h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; color: var(--dark); }
+  .partners-section h2 span { color: var(--red); }
+
+  .partners-section > .pt-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 56px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .partner-card {
+    background: white;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    padding: 36px 28px;
+    transition: box-shadow .3s, transform .3s, border-color .3s;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    color: var(--text);
+  }
+
+  .partner-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+  }
+
+  .partner-card:hover {
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    transform: translateY(-6px);
+    border-color: var(--red);
+  }
+
+  .partner-logo-wrap {
+    width: 90px;
+    height: 90px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(0,0,0,0.1);
+  }
+
+  .partner-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .partner-logo-fallback {
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+  }
+
+  .partner-name { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .partner-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+
+  .partner-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: var(--red-pale);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .partner-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dark);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .partner-link-btn:hover { background: var(--red); color: white; }
+
+  .partner-placeholder {
+    background: transparent;
+    border: 2px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    cursor: default;
+    color: var(--text-muted);
+    border-radius: 20px;
+    padding: 36px 28px;
+  }
+
+  /* HOW IT WORKS */
   .how-section {
     background: var(--dark);
     color: white;
@@ -514,19 +720,9 @@
     text-align: center;
   }
 
-  .how-section h2 {
-    font-size: 2rem;
-    font-weight: 900;
-    margin-bottom: 12px;
-  }
-
+  .how-section h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
   .how-section h2 span { color: var(--red-light); }
-
-  .how-section > p {
-    color: #aaa;
-    font-size: 15px;
-    margin-bottom: 56px;
-  }
+  .how-section > p { color: #aaa; font-size: 15px; margin-bottom: 56px; }
 
   .steps-grid {
     display: grid;
@@ -541,7 +737,6 @@
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 14px;
     padding: 32px 20px;
-    position: relative;
   }
 
   .step-num {
@@ -555,18 +750,14 @@
     font-size: 18px;
     font-weight: 900;
     margin: 0 auto 20px;
+    color: white;
   }
 
-  .step-icon {
-    font-size: 28px;
-    margin-bottom: 14px;
-    display: block;
-  }
-
+  .step-icon { font-size: 28px; margin-bottom: 14px; display: block; }
   .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
   .step-card p { font-size: 13px; color: #aaa; line-height: 1.7; }
 
-  /* ─── MODAL ─── */
+  /* MODAL */
   .modal-overlay {
     display: none;
     position: fixed;
@@ -613,7 +804,7 @@
   .modal-budget {
     background: var(--red-pale);
     color: var(--red-dark);
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 800;
     padding: 10px 18px;
     border-radius: 10px;
@@ -631,7 +822,6 @@
   .modal-tags { margin-bottom: 24px; }
 
   .offer-form { border-top: 1px solid var(--border); padding-top: 22px; }
-
   .offer-form h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--dark); }
 
   .offer-form textarea {
@@ -642,22 +832,46 @@
     font-family: 'Cairo', sans-serif;
     font-size: 14px;
     resize: none;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
 
   .offer-form textarea:focus { outline: none; border-color: var(--red); }
 
-  .offer-form input {
+  .payment-toggle-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pay-opt {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .pay-opt.active-egp { border-color: var(--red); color: var(--red); background: var(--red-pale); }
+  .pay-opt.active-pts { border-color: var(--gold); color: #b8860b; background: #fffbea; }
+
+  .price-input {
     width: 100%;
     border: 1.5px solid var(--border);
     border-radius: 10px;
     padding: 12px;
     font-family: 'Cairo', sans-serif;
     font-size: 14px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
-  .offer-form input:focus { outline: none; border-color: var(--red); }
+  .price-input:focus { outline: none; border-color: var(--red); }
 
   .send-offer-btn {
     width: 100%;
@@ -674,7 +888,7 @@
 
   .send-offer-btn:hover { background: var(--red-light); }
 
-  /* ─── TOAST ─── */
+  /* TOAST */
   .toast {
     position: fixed;
     bottom: 30px;
@@ -695,7 +909,7 @@
 
   .toast.show { transform: translateX(-50%) translateY(0); }
 
-  /* ─── FOOTER ─── */
+  /* FOOTER */
   footer {
     background: var(--dark);
     color: #888;
@@ -706,13 +920,15 @@
 
   footer span { color: var(--red-light); }
 
-  /* ─── RESPONSIVE ─── */
+  /* RESPONSIVE */
   @media (max-width: 900px) {
     .main-container { grid-template-columns: 1fr; }
     .sidebar { order: -1; }
-    .stat-item { padding: 18px 28px; }
+    .stat-item { padding: 18px 24px; }
     nav { padding: 0 1rem; }
     .nav-links a:not(.btn-primary) { display: none; }
+    .partners-grid { grid-template-columns: 1fr; }
+    .points-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -726,15 +942,17 @@
   </a>
   <div class="nav-links">
     <a href="#requests">الطلبات</a>
+    <a href="#points">النقاط</a>
+    <a href="#partners">شركاؤنا</a>
     <a href="#how">كيف يعمل</a>
     <a href="#" class="btn-primary" onclick="document.querySelector('.post-form-card').scrollIntoView({behavior:'smooth'}); return false;">انشر طلبك</a>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- HERO — الجملة الجديدة -->
 <section class="hero" id="home">
   <div class="hero-badge">🚀 منصة TimeBridge — من جامعة الأقصر</div>
-  <h1>عندك <span class="accent">مشكلة</span>؟<br/>انشرها واتلقى حلها</h1>
+  <h1>وقتك <span class="accent">فاضي</span>؟<br/>احنا هنشتريه</h1>
   <p>مش لازم تدور ساعات على حد يساعدك. انشر طلبك، وأصحاب المهارات يجولك عرضهم — وانت بتستنى في مكانك.</p>
   <div class="hero-actions">
     <button class="btn-hero-main" onclick="document.querySelector('.post-form-card').scrollIntoView({behavior:'smooth'})">
@@ -776,7 +994,6 @@
       <span style="font-size:13px; color:var(--text-muted)">248 طلب نشط</span>
     </div>
 
-    <!-- FILTERS -->
     <div class="filters">
       <button class="filter-btn active" onclick="filterCards(this,'all')">الكل</button>
       <button class="filter-btn" onclick="filterCards(this,'tech')">تقنية 💻</button>
@@ -786,14 +1003,12 @@
       <button class="filter-btn" onclick="filterCards(this,'other')">أخرى ✨</button>
     </div>
 
-    <!-- CARDS -->
     <div id="cards-container"></div>
   </div>
 
   <!-- SIDEBAR -->
   <div class="sidebar">
 
-    <!-- POST FORM -->
     <div class="post-form-card">
       <h3><i class="fas fa-paper-plane" style="margin-left:8px; color:var(--red-light)"></i>انشر طلبك</h3>
       <p>عندك مشكلة أو محتاج مساعدة في حاجة؟ انشرها وانتظر عروض من المتخصصين.</p>
@@ -835,7 +1050,6 @@
       </button>
     </div>
 
-    <!-- TIPS -->
     <div class="sidebar-card">
       <div class="sidebar-title"><i class="fas fa-lightbulb"></i> نصايح للحصول على أفضل عروض</div>
       <ul style="font-size:13px; color:var(--text-muted); line-height:2.2; padding-right:16px;">
@@ -847,14 +1061,114 @@
       </ul>
     </div>
 
-    <!-- TOP HELPERS -->
     <div class="sidebar-card">
       <div class="sidebar-title"><i class="fas fa-trophy"></i> أكثر المساهمين نشاطاً</div>
       <div id="top-helpers"></div>
     </div>
 
+    <!-- POINTS MINI WALLET -->
+    <div class="sidebar-card" style="background: linear-gradient(135deg,#1a1a2e,#0f3460); color:white; border:none;">
+      <div class="sidebar-title" style="color:var(--gold)"><i class="fas fa-coins" style="color:var(--gold)"></i> محفظة النقاط</div>
+      <div style="font-size:32px;font-weight:900;color:var(--gold);text-align:center;margin:8px 0">1,200 🪙</div>
+      <div style="font-size:13px;color:#aaa;text-align:center;margin-bottom:16px">= 120 جنيه مصري</div>
+      <button onclick="document.getElementById('points').scrollIntoView({behavior:'smooth'})" style="width:100%;background:var(--gold);color:#1a1a1a;border:none;padding:10px;border-radius:8px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;">اعرف أكتر عن النقاط</button>
+    </div>
+
   </div>
 </div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- POINTS SYSTEM SECTION                          -->
+<!-- ═══════════════════════════════════════════════ -->
+<section class="points-section" id="points">
+  <h2>نظام <span>النقاط</span> 🪙</h2>
+  <p class="pts-desc">عملتنا الداخلية — اكسب نقاط واصرفها على الخدمات، أو ادفع بالجنيه المصري العادي. الاختيار ليك!</p>
+
+  <div class="currency-toggle">
+    <button class="currency-btn active" onclick="toggleCurrency('pts', this)">🪙 نقاط TB</button>
+    <button class="currency-btn" onclick="toggleCurrency('egp', this)">💵 جنيه مصري</button>
+  </div>
+  <br/>
+  <div class="exchange-rate" id="exchange-display">
+    🔁 &nbsp; 10 نقاط TB = 1 جنيه مصري
+  </div>
+
+  <div class="points-grid">
+    <div class="point-card">
+      <span class="point-icon">🏆</span>
+      <h3>اكسب النقاط</h3>
+      <p>بتكسب نقاط لما تنهي طلبات بنجاح، تقيّم خدمة، تدعو صديق، أو تنشر طلب جديد على المنصة.</p>
+    </div>
+    <div class="point-card">
+      <span class="point-icon">🛒</span>
+      <h3>صرّف النقاط</h3>
+      <p>استخدم نقاطك بدل الجنيه عشان تدفع مقابل أي خدمة على المنصة. 10 نقاط = جنيه واحد.</p>
+    </div>
+    <div class="point-card">
+      <span class="point-icon">💳</span>
+      <h3>أو ادفع بالجنيه</h3>
+      <p>مش عندك نقاط كفاية؟ مفيش مشكلة. ادفع بالجنيه المصري العادي في أي وقت بدون قيود.</p>
+    </div>
+    <div class="point-card">
+      <span class="point-icon">🎁</span>
+      <h3>مكافآت حصرية</h3>
+      <p>المستخدمين اللي عندهم نقاط كتير بياخدوا مزايا إضافية زي الظهور الأعلى في قائمة المساهمين.</p>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;max-width:600px;margin:0 auto;">
+    <div style="font-size:16px;font-weight:700;margin-bottom:20px;color:var(--gold)">💡 مثال عملي</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;">
+      <div style="background:rgba(243,156,18,0.1);border-radius:10px;padding:16px;text-align:right;">
+        <div style="color:var(--gold);font-weight:700;margin-bottom:8px">🪙 بالنقاط</div>
+        <div style="color:#ddd;line-height:1.8">خدمة بـ 200 جنيه<br/>= 2000 نقطة TB<br/><span style="color:var(--gold);font-size:12px">✓ ادخر نقدك!</span></div>
+      </div>
+      <div style="background:rgba(192,57,43,0.1);border-radius:10px;padding:16px;text-align:right;">
+        <div style="color:#e88;font-weight:700;margin-bottom:8px">💵 بالجنيه</div>
+        <div style="color:#ddd;line-height:1.8">200 جنيه مصري<br/>دفع مباشر<br/><span style="color:#aaa;font-size:12px">✓ بسيط وسريع</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PARTNERS SECTION                               -->
+<!-- ═══════════════════════════════════════════════ -->
+<section class="partners-section" id="partners">
+  <h2>شركاؤنا <span>الموثوقون</span></h2>
+  <p class="pt-desc">منصات وشركات شريكة معانا عشان نوصلك بأفضل الخدمات والمواهب في مكان واحد</p>
+
+  <div class="partners-grid">
+
+    <!-- WorkCrew Official Partner -->
+    <a href="https://w7dee.github.io/WorkCrew/" target="_blank" rel="noopener" class="partner-card">
+      <div class="partner-badge">✅ شريك رسمي</div>
+      <div class="partner-logo-wrap">
+        <img 
+          src="C:\Users\moham\Downloads\Gemini_Generated_Image_e718r5e718r5e718.png"
+          alt="WorkCrew Logo"
+          id="wc-logo"
+          style="width:100%;height:100%;object-fit:cover;"
+        />
+      </div>
+      <div class="partner-name">WorkCrew</div>
+      <div class="partner-desc">منصة ربط فرق العمل بالمشاريع — شريكنا في توفير مواهب متخصصة وفرق عمل منظمة لمشاريعك الكبيرة والمتوسطة.</div>
+      <span class="partner-link-btn">
+        <i class="fas fa-external-link-alt"></i>
+        زيارة WorkCrew
+      </span>
+    </a>
+
+    <!-- Coming Soon -->
+    <div class="partner-placeholder">
+      <div style="font-size:48px;margin-bottom:16px;opacity:.4">🤝</div>
+      <div class="partner-name" style="color:var(--text-muted)">شريك قادم</div>
+      <div class="partner-desc" style="color:#bbb;">نرحب بشراكات جديدة مع منصات ومشاريع متميزة</div>
+      <div style="background:var(--red-pale);color:var(--red);padding:8px 20px;border-radius:8px;font-size:13px;font-weight:700;margin-top:12px;">تواصل معنا</div>
+    </div>
+
+  </div>
+</section>
 
 <!-- HOW IT WORKS -->
 <section class="how-section" id="how">
@@ -883,7 +1197,7 @@
       <div class="step-num">4</div>
       <span class="step-icon">✅</span>
       <h3>اختار وادفع بأمان</h3>
-      <p>اختار العرض الأنسب ليك وادفع عبر المنصة بشكل آمن</p>
+      <p>اختار العرض الأنسب ليك وادفع بالجنيه أو النقاط عبر المنصة بشكل آمن</p>
     </div>
   </div>
 </section>
@@ -900,14 +1214,29 @@
       <h2 id="modal-title">عنوان الطلب</h2>
       <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
     </div>
-    <div class="modal-budget" id="modal-budget">200 جنيه</div>
+    <div class="modal-budget" id="modal-budget">200 جنيه / 2000 نقطة</div>
     <div class="modal-desc" id="modal-desc"></div>
     <div class="modal-tags" id="modal-tags"></div>
     <div id="modal-meta" style="font-size:13px; color:var(--text-muted); margin-bottom:20px;"></div>
     <div class="offer-form">
       <h3><i class="fas fa-hand-paper" style="margin-left:6px; color:var(--red)"></i>قدم عرضك لحل هذا الطلب</h3>
       <textarea rows="3" placeholder="اشرح كيف ستحل المشكلة، وما هو أسلوبك..." id="offer-msg"></textarea>
-      <input type="text" id="offer-price" placeholder="سعرك (مثال: 150 جنيه أو قابل للتفاوض)"/>
+
+      <!-- Payment Method Toggle -->
+      <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px;">اختار طريقة الدفع</div>
+      <div class="payment-toggle-row">
+        <button class="pay-opt active-egp" id="pay-egp" onclick="selectPayment('egp')">💵 جنيه مصري</button>
+        <button class="pay-opt" id="pay-pts" onclick="selectPayment('pts')">🪙 نقاط TB</button>
+      </div>
+
+      <div id="price-egp-wrap">
+        <input class="price-input" type="text" id="offer-price" placeholder="سعرك بالجنيه (مثال: 150 جنيه أو قابل للتفاوض)"/>
+      </div>
+      <div id="price-pts-wrap" style="display:none;">
+        <input class="price-input" type="number" id="offer-price-pts" placeholder="سعرك بالنقاط (مثال: 1500 نقطة = 150 جنيه)"/>
+        <div style="font-size:11px;color:var(--gold);margin-top:-6px;margin-bottom:12px;">🪙 10 نقاط = 1 جنيه مصري</div>
+      </div>
+
       <button class="send-offer-btn" onclick="sendOffer()">
         <i class="fas fa-paper-plane" style="margin-left:8px"></i> أرسل عرضك
       </button>
@@ -924,67 +1253,42 @@
 <script>
 const COLORS = ['#c0392b','#2c3e50','#16a085','#8e44ad','#d35400','#27ae60','#2980b9'];
 const SAMPLE_REQUESTS = [
-  {
-    id:1, cat:'tech',
-    title:'محتاج حد يصلحلي Bug في كود Python بتاع مشروع الـ Data Science',
-    desc:'عندي مشروع تحليل بيانات مبني على Python وفيه خطأ في الـ Data Processing بيخلي النتائج غلط. الكود موجود على GitHub.',
-    budget:'150', duration:'يوم واحد',
-    tags:['Python','Data Science','Bug Fix'],
-    poster:'أحمد محمد', time:'منذ 20 دقيقة', offers:3, avatar:'أح'
-  },
-  {
-    id:2, cat:'design',
-    title:'محتاج تصميم لوجو احترافي لمشروع صغير لبيع المشغولات اليدوية',
-    desc:'عندي مشروع بيع مشغولات يدوية بدأته من البيت، محتاج لوجو بسيط وجميل يعبر عن الإبداع والأصالة. الألوان المفضلة: ذهبي وأبيض.',
-    budget:'300', duration:'3 أيام',
-    tags:['Logo','تصميم','Illustrator'],
-    poster:'منة علي', time:'منذ ساعة', offers:5, avatar:'من'
-  },
-  {
-    id:3, cat:'education',
-    title:'محتاج حد يشرحلي Algorithms & Data Structures قبل الامتحان',
-    desc:'عندي امتحان بعد أسبوعين في Algorithms، محتاج حصص مراجعة خاصة في الـ Sorting, Trees, و Graphs. أفضل يكون أون لاين.',
-    budget:'200', duration:'أسبوع',
-    tags:['Algorithms','تعليم','CS'],
-    poster:'كريم حسن', time:'منذ 3 ساعات', offers:2, avatar:'كر'
-  },
-  {
-    id:4, cat:'business',
-    title:'محتاج خطة تسويقية لمشروع فود ترك صغير في الأقصر',
-    desc:'بدأت مشروع عربية أكل صغيرة في الأقصر، محتاج حد يساعدني في التسويق على السوشيال ميديا وجذب عملاء جدد.',
-    budget:'500', duration:'أسبوعين',
-    tags:['Marketing','Social Media','خطة عمل'],
-    poster:'سارة عمر', time:'منذ 5 ساعات', offers:7, avatar:'سا'
-  },
-  {
-    id:5, cat:'tech',
-    title:'محتاج حد يبني لي موقع بسيط لعرض شغلي كـ Photographer',
-    desc:'أنا مصور فوتوغرافي محتاج Portfolio Website بسيط أعرض فيه شغلي. يكون responsive وسريع. مش محتاج حاجة معقدة.',
-    budget:'400', duration:'5 أيام',
-    tags:['Web Dev','HTML/CSS','Portfolio'],
-    poster:'يوسف طارق', time:'منذ 7 ساعات', offers:4, avatar:'يو'
-  },
-  {
-    id:6, cat:'other',
-    title:'محتاج حد يترجملي ملف PDF من انجليزي لعربي (10 صفحات)',
-    desc:'عندي ملف PDF تقني في مجال AI و Machine Learning تقريباً 10 صفحات، محتاج ترجمة دقيقة للعربي مع الحفاظ على المصطلحات التقنية.',
-    budget:'120', duration:'يومين',
-    tags:['ترجمة','PDF','AI'],
-    poster:'نور إبراهيم', time:'منذ يوم', offers:1, avatar:'نو'
-  }
+  {id:1,cat:'tech',title:'محتاج حد يصلحلي Bug في كود Python بتاع مشروع الـ Data Science',desc:'عندي مشروع تحليل بيانات مبني على Python وفيه خطأ في الـ Data Processing بيخلي النتائج غلط. الكود موجود على GitHub.',budget:'150',duration:'يوم واحد',tags:['Python','Data Science','Bug Fix'],poster:'أحمد محمد',time:'منذ 20 دقيقة',offers:3,avatar:'أح'},
+  {id:2,cat:'design',title:'محتاج تصميم لوجو احترافي لمشروع صغير لبيع المشغولات اليدوية',desc:'عندي مشروع بيع مشغولات يدوية بدأته من البيت، محتاج لوجو بسيط وجميل يعبر عن الإبداع والأصالة. الألوان المفضلة: ذهبي وأبيض.',budget:'300',duration:'3 أيام',tags:['Logo','تصميم','Illustrator'],poster:'منة علي',time:'منذ ساعة',offers:5,avatar:'من'},
+  {id:3,cat:'education',title:'محتاج حد يشرحلي Algorithms & Data Structures قبل الامتحان',desc:'عندي امتحان بعد أسبوعين في Algorithms، محتاج حصص مراجعة خاصة في الـ Sorting, Trees, و Graphs. أفضل يكون أون لاين.',budget:'200',duration:'أسبوع',tags:['Algorithms','تعليم','CS'],poster:'كريم حسن',time:'منذ 3 ساعات',offers:2,avatar:'كر'},
+  {id:4,cat:'business',title:'محتاج خطة تسويقية لمشروع فود ترك صغير في الأقصر',desc:'بدأت مشروع عربية أكل صغيرة في الأقصر، محتاج حد يساعدني في التسويق على السوشيال ميديا وجذب عملاء جدد.',budget:'500',duration:'أسبوعين',tags:['Marketing','Social Media','خطة عمل'],poster:'سارة عمر',time:'منذ 5 ساعات',offers:7,avatar:'سا'},
+  {id:5,cat:'tech',title:'محتاج حد يبني لي موقع بسيط لعرض شغلي كـ Photographer',desc:'أنا مصور فوتوغرافي محتاج Portfolio Website بسيط أعرض فيه شغلي. يكون responsive وسريع. مش محتاج حاجة معقدة.',budget:'400',duration:'5 أيام',tags:['Web Dev','HTML/CSS','Portfolio'],poster:'يوسف طارق',time:'منذ 7 ساعات',offers:4,avatar:'يو'},
+  {id:6,cat:'other',title:'محتاج حد يترجملي ملف PDF من انجليزي لعربي (10 صفحات)',desc:'عندي ملف PDF تقني في مجال AI و Machine Learning تقريباً 10 صفحات، محتاج ترجمة دقيقة للعربي مع الحفاظ على المصطلحات التقنية.',budget:'120',duration:'يومين',tags:['ترجمة','PDF','AI'],poster:'نور إبراهيم',time:'منذ يوم',offers:1,avatar:'نو'}
 ];
 
 const TOP_HELPERS = [
-  {name:'محمد العربي', solved:42, rating:4.9, avatar:'مح'},
-  {name:'علياء سعد', solved:38, rating:4.8, avatar:'عل'},
-  {name:'خالد رضا', solved:31, rating:4.7, avatar:'خا'},
+  {name:'محمد العربي',solved:42,rating:4.9,avatar:'مح'},
+  {name:'علياء سعد',solved:38,rating:4.8,avatar:'عل'},
+  {name:'خالد رضا',solved:31,rating:4.7,avatar:'خا'},
 ];
 
 let requests = [...SAMPLE_REQUESTS];
 let currentFilter = 'all';
 let currentRequest = null;
+let selectedPayment = 'egp';
 
-function getColor(i){ return COLORS[i % COLORS.length]; }
+function getColor(i){ return COLORS[i%COLORS.length]; }
+
+function toggleCurrency(type, btn){
+  document.querySelectorAll('.currency-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = document.getElementById('exchange-display');
+  if(type==='pts') d.innerHTML = '🔁 &nbsp; 10 نقاط TB = 1 جنيه مصري';
+  else d.innerHTML = '💵 &nbsp; الدفع بالجنيه المصري متاح دايماً بدون قيود';
+}
+
+function selectPayment(type){
+  selectedPayment = type;
+  document.getElementById('pay-egp').className = 'pay-opt' + (type==='egp'?' active-egp':'');
+  document.getElementById('pay-pts').className = 'pay-opt' + (type==='pts'?' active-pts':'');
+  document.getElementById('price-egp-wrap').style.display = type==='egp'?'block':'none';
+  document.getElementById('price-pts-wrap').style.display = type==='pts'?'block':'none';
+}
 
 function renderTopHelpers(){
   const c = document.getElementById('top-helpers');
@@ -1002,18 +1306,13 @@ function renderTopHelpers(){
 
 function renderCards(){
   const container = document.getElementById('cards-container');
-  const filtered = currentFilter === 'all' ? requests : requests.filter(r=>r.cat===currentFilter);
-  
+  const filtered = currentFilter==='all'?requests:requests.filter(r=>r.cat===currentFilter);
   if(!filtered.length){
-    container.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text-muted)">
-      <i class="fas fa-inbox" style="font-size:40px;margin-bottom:16px;display:block;opacity:.3"></i>
-      لا توجد طلبات في هذا التصنيف حالياً
-    </div>`;
+    container.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text-muted)"><i class="fas fa-inbox" style="font-size:40px;margin-bottom:16px;display:block;opacity:.3"></i>لا توجد طلبات في هذا التصنيف حالياً</div>`;
     return;
   }
-
   container.innerHTML = filtered.map((r,i)=>`
-    <div class="request-card" data-id="${r.id}" onclick="openModal(${r.id})">
+    <div class="request-card" onclick="openModal(${r.id})">
       <div class="card-top">
         <div class="card-title">${r.title}</div>
         <div class="budget-badge">${r.budget} جنيه</div>
@@ -1041,106 +1340,95 @@ function renderCards(){
   `).join('');
 }
 
-function filterCards(btn, cat){
+function filterCards(btn,cat){
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  currentFilter = cat;
+  currentFilter=cat;
   renderCards();
 }
 
 function openModal(id){
-  const r = requests.find(x=>x.id===id);
+  const r=requests.find(x=>x.id===id);
   if(!r) return;
-  currentRequest = r;
-  document.getElementById('modal-title').textContent = r.title;
-  document.getElementById('modal-budget').textContent = r.budget + ' جنيه';
-  document.getElementById('modal-desc').textContent = r.desc;
-  document.getElementById('modal-tags').innerHTML = r.tags.map(t=>`<span class="tag" style="margin-left:6px">${t}</span>`).join('');
-  document.getElementById('modal-meta').innerHTML = `
+  currentRequest=r;
+  document.getElementById('modal-title').textContent=r.title;
+  document.getElementById('modal-budget').textContent=r.budget+' جنيه / '+(parseInt(r.budget)*10)+' نقطة 🪙';
+  document.getElementById('modal-desc').textContent=r.desc;
+  document.getElementById('modal-tags').innerHTML=r.tags.map(t=>`<span class="tag" style="margin-left:6px">${t}</span>`).join('');
+  document.getElementById('modal-meta').innerHTML=`
     <i class="fas fa-user" style="margin-left:6px;color:var(--red)"></i>${r.poster} &nbsp;·&nbsp;
     <i class="fas fa-clock" style="margin-left:6px;color:var(--red)"></i>${r.time} &nbsp;·&nbsp;
     <i class="fas fa-calendar" style="margin-left:6px;color:var(--red)"></i>مدة التسليم: ${r.duration}
   `;
-  document.getElementById('offer-msg').value = '';
-  document.getElementById('offer-price').value = '';
+  document.getElementById('offer-msg').value='';
+  document.getElementById('offer-price').value='';
+  document.getElementById('offer-price-pts').value='';
+  selectPayment('egp');
   document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
 
 function closeModal(){
   document.getElementById('modal').classList.remove('open');
-  document.body.style.overflow = '';
+  document.body.style.overflow='';
 }
 
-document.getElementById('modal').addEventListener('click', function(e){
-  if(e.target === this) closeModal();
-});
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
 
 function sendOffer(){
-  const msg = document.getElementById('offer-msg').value.trim();
-  const price = document.getElementById('offer-price').value.trim();
-  if(!msg || !price){ showToast('من فضلك اكمل بيانات العرض', false); return; }
-  if(currentRequest){
-    currentRequest.offers++;
-    renderCards();
-  }
+  const msg=document.getElementById('offer-msg').value.trim();
+  const price=selectedPayment==='egp'
+    ?document.getElementById('offer-price').value.trim()
+    :document.getElementById('offer-price-pts').value.trim();
+  if(!msg||!price){ showToast('من فضلك اكمل بيانات العرض',false); return; }
+  if(currentRequest){ currentRequest.offers++; renderCards(); }
   closeModal();
-  showToast('✅ تم إرسال عرضك بنجاح! سيتواصل معك صاحب الطلب.');
+  const label=selectedPayment==='egp'?'بالجنيه المصري 💵':'بالنقاط 🪙';
+  showToast('✅ تم إرسال عرضك بنجاح '+label+'! سيتواصل معك صاحب الطلب.');
 }
 
 function submitRequest(){
-  const title = document.getElementById('f-title').value.trim();
-  const desc = document.getElementById('f-desc').value.trim();
-  const budget = document.getElementById('f-budget').value.trim();
-  const duration = document.getElementById('f-duration').value.trim();
-  const cat = document.getElementById('f-cat').value;
-  const name = document.getElementById('f-name').value.trim();
-
-  if(!title || !desc || !budget || !name){
-    showToast('من فضلك اكمل جميع الحقول المطلوبة', false);
-    return;
-  }
-
-  const newReq = {
-    id: Date.now(),
-    cat,
-    title,
-    desc,
-    budget,
-    duration: duration || 'مفتوح',
-    tags: [cat === 'tech' ? 'تقنية' : cat === 'design' ? 'تصميم' : cat === 'education' ? 'تعليم' : cat === 'business' ? 'أعمال' : 'أخرى'],
-    poster: name,
-    time: 'منذ لحظات',
-    offers: 0,
-    avatar: name.substring(0,2)
+  const title=document.getElementById('f-title').value.trim();
+  const desc=document.getElementById('f-desc').value.trim();
+  const budget=document.getElementById('f-budget').value.trim();
+  const duration=document.getElementById('f-duration').value.trim();
+  const cat=document.getElementById('f-cat').value;
+  const name=document.getElementById('f-name').value.trim();
+  if(!title||!desc||!budget||!name){ showToast('من فضلك اكمل جميع الحقول المطلوبة',false); return; }
+  const newReq={
+    id:Date.now(),cat,title,desc,budget,
+    duration:duration||'مفتوح',
+    tags:[cat==='tech'?'تقنية':cat==='design'?'تصميم':cat==='education'?'تعليم':cat==='business'?'أعمال':'أخرى'],
+    poster:name,time:'منذ لحظات',offers:0,avatar:name.substring(0,2)
   };
-
   requests.unshift(newReq);
-  currentFilter = 'all';
-  document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active', i===0));
-  
-  document.getElementById('f-title').value = '';
-  document.getElementById('f-desc').value = '';
-  document.getElementById('f-budget').value = '';
-  document.getElementById('f-duration').value = '';
-  document.getElementById('f-name').value = '';
-
-  const statEl = document.getElementById('stat-requests');
-  statEl.textContent = parseInt(statEl.textContent) + 1;
-
+  currentFilter='all';
+  document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.getElementById('f-title').value='';
+  document.getElementById('f-desc').value='';
+  document.getElementById('f-budget').value='';
+  document.getElementById('f-duration').value='';
+  document.getElementById('f-name').value='';
+  const statEl=document.getElementById('stat-requests');
+  statEl.textContent=parseInt(statEl.textContent)+1;
   renderCards();
   document.getElementById('requests').scrollIntoView({behavior:'smooth'});
   showToast('🎉 تم نشر طلبك بنجاح! ستبدأ تستقبل العروض قريباً.');
 }
 
-function showToast(msg, success=true){
-  const t = document.getElementById('toast');
-  const m = document.getElementById('toast-msg');
-  t.style.background = success ? 'var(--success)' : 'var(--red)';
-  m.textContent = msg;
+function showToast(msg,success=true){
+  const t=document.getElementById('toast');
+  t.style.background=success?'var(--success)':'var(--red)';
+  document.getElementById('toast-msg').textContent=msg;
   t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 3500);
+  setTimeout(()=>t.classList.remove('show'),3500);
 }
+
+// Fallback for WorkCrew logo
+document.getElementById('wc-logo').onerror = function(){
+  this.style.display='none';
+  this.parentElement.innerHTML='<div class="partner-logo-fallback">WC</div>';
+};
 
 renderCards();
 renderTopHelpers();
